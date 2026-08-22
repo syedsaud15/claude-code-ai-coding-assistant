@@ -1,0 +1,50 @@
+{
+  "name": "ai-coding-assistant",
+  "version": "1.0.0",
+  "description": "A production-ready AI coding assistant CLI that executes coding tasks using configurable AI providers and a safe tool system.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "aica": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && tsx --test \"tests/unit/*.test.ts\" \"tests/integration/*.test.ts\"",
+    "test:unit": "npm run build && tsx --test \"tests/unit/*.test.ts\"",
+    "test:integration": "npm run build && tsx --test \"tests/integration/*.test.ts\"",
+    "test:watch": "tsx --test --watch \"tests/unit/*.test.ts\"",
+    "lint": "tsc --noEmit --pretty false",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "coding-assistant",
+    "cli",
+    "llm",
+    "openai",
+    "agent",
+    "tools"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}
