@@ -1,175 +1,88 @@
-# 🤖 AI Coding Assistant
+# ⚡ Claude Code Agents Workflow
 
-A production-ready AI coding assistant CLI that executes coding tasks using configurable AI providers and a safe tool system. It can read/write files, search code, list directories, and run shell commands — all sandboxed to your workspace.
+> A practical multi-agent workflow demonstrating how specialized AI agents collaborate to solve software engineering tasks using structured prompts, reusable skills, and workflow orchestration.
 
-## Features
+---
 
-- 🛠️ **Tool System** — read/write files, search code, list directories, run shell commands
-- 🔌 **Provider Abstraction** — OpenAI-compatible API (works with OpenAI, Ollama, LM Studio, etc.) + built-in mock provider for offline testing
-- 🔄 **Agent Loop** — automatically executes tool calls and feeds results back to the model until the task is complete
-- 💬 **Interactive REPL** — chat with the assistant in your terminal with slash commands
-- ⚡ **Single-shot Mode** — pass a prompt as a CLI argument for one-off tasks
-- 🔒 **Safety Controls** — path traversal protection, command allowlists, output limits, timeouts
-- 📝 **Conversation History** — maintains context across turns with smart trimming
-- 🎨 **Beautiful CLI** — colored output, streaming responses, tool call visualization
+## 📌 Overview
 
-## Quick Start
+This project explores the concept of **AI Agent Orchestration** using Claude Code. Instead of relying on a single assistant, multiple specialized agents work together through defined workflows to improve planning, development, review, and documentation.
 
-```bash
-# Install dependencies
-npm install
+The repository contains practical notes, reusable agent templates, and workflow designs created during hands-on implementation.
 
-# Build the project
-npm run build
+## 🧠 Agent Architecture
 
-# Run with the mock provider (no API key needed)
-node dist/index.js "Hello, what can you do?"
-
-# Run interactively
-node dist/index.js
+```text
+                User Request
+                     │
+                     ▼
+          Workflow Coordinator
+                     │
+     ┌───────────────┼───────────────┐
+     ▼               ▼               ▼
+ Planning Agent  Coding Agent  Review Agent
+     │               │               │
+     └───────────────┼───────────────┘
+                     ▼
+          Documentation Agent
+                     │
+                     ▼
+              Final Deliverable
 ```
 
-## Configuration
+## ✨ What's Included
 
-Copy `.env.example` to `.env` and fill in your values:
+* Multi-agent workflow design
+* Planning & execution strategy
+* Agent responsibility mapping
+* Workflow documentation
+* Practical implementation notes
+* Reusable prompt structure
 
-```bash
-cp .env.example .env
+## 📁 Repository Structure
+
+```text
+claude-code-agents-workflow/
+│
+├── README.md
+├── RUNNING_NOTES.md
+├── agent-workflow.md
+├── agent-teams.md
+├── agent-views.md
+└── skills-plugins.md
 ```
 
-### Using OpenAI
+## 🤖 Agent Responsibilities
 
-```bash
-# .env
-AICA_PROVIDER=openai
-AICA_OPENAI_API_KEY=sk-your-key
-AICA_OPENAI_MODEL=gpt-4o-mini
-```
+| Agent               | Responsibility                             |
+| ------------------- | ------------------------------------------ |
+| Planning Agent      | Breaks complex tasks into executable steps |
+| Coding Agent        | Generates and improves implementation      |
+| Review Agent        | Validates logic and identifies issues      |
+| Documentation Agent | Produces clean technical documentation     |
 
-### Using Ollama (local)
+## 🔄 Workflow Process
 
-```bash
-# .env
-AICA_PROVIDER=openai
-AICA_OPENAI_API_KEY=ollama  # any value works
-AICA_OPENAI_BASE_URL=http://localhost:11434/v1
-AICA_OPENAI_MODEL=llama3
-```
+1. Receive user objective
+2. Create execution plan
+3. Assign task to specialized agent
+4. Review generated output
+5. Merge results
+6. Produce final documentation
 
-### Using LM Studio (local)
+## 💡 Learning Outcomes
 
-```bash
-# .env
-AICA_PROVIDER=openai
-AICA_OPENAI_API_KEY=lm-studio  # any value works
-AICA_OPENAI_BASE_URL=http://localhost:1234/v1
-AICA_OPENAI_MODEL=local-model
-```
+* AI Agent orchestration
+* Multi-agent collaboration
+* Prompt engineering workflow
+* Task decomposition
+* Documentation-first development
+* Claude Code practical implementation
 
-## CLI Usage
+---
 
-```bash
-# Interactive mode
-aica
+## 👨‍💻 Author
 
-# Single-shot mode
-aica "Create a todo app in the current directory"
+**Syed Saud Alam**
 
-# Specify provider
-aica -p mock "Explain this project"
-
-# Specify model
-aica -m gpt-4o "Refactor this code"
-
-# Work in a different directory
-aica -c /path/to/project "List the files"
-
-# Verbose logging
-aica --verbose "Debug this issue"
-```
-
-### Interactive Commands
-
-| Command | Description |
-|---------|-------------|
-| `/help` | Show available commands |
-| `/clear` | Clear conversation history |
-| `/exit` | Exit the assistant |
-| `/quit` | Exit the assistant |
-
-## Environment Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `AICA_PROVIDER` | `openai` | Provider: `openai` or `mock` |
-| `AICA_OPENAI_API_KEY` | — | OpenAI-compatible API key |
-| `AICA_OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL |
-| `AICA_OPENAI_MODEL` | `gpt-4o-mini` | Model to use |
-| `AICA_MAX_TOOL_ITERATIONS` | `10` | Max tool-call iterations per turn |
-| `AICA_MAX_HISTORY_MESSAGES` | `20` | Max conversation history messages |
-| `AICA_SYSTEM_PROMPT_FILE` | — | Custom system prompt file path |
-| `AICA_ALLOWED_COMMANDS` | — | Comma-separated command allowlist |
-| `AICA_MAX_TOOL_OUTPUT` | `20000` | Max tool output characters |
-| `AICA_LOG_LEVEL` | `info` | Log level: `debug`, `info`, `warn`, `error` |
-
-## Tools
-
-The assistant has access to these tools:
-
-| Tool | Description |
-|------|-------------|
-| `read_file` | Read file contents (10MB limit, path-traversal protected) |
-| `write_file` | Create/overwrite files with auto-created directories |
-| `list_files` | List directory contents (recursive option) |
-| `search_files` | Regex search across files (ignores node_modules, .git, etc.) |
-| `run_command` | Execute shell commands (timeout, output limits, allowlist) |
-
-## Development
-
-```bash
-# Type check
-npm run typecheck
-
-# Build
-npm run build
-
-# Run tests (unit + integration)
-npm test
-
-# Run unit tests only
-npm run test:unit
-
-# Run integration tests only
-npm run test:integration
-
-# Watch mode
-npm run test:watch
-
-# Run in dev mode (no build needed)
-npm run dev -- "Hello"
-```
-
-## Project Structure
-
-```
-ai-coding-assistant/
-├── src/
-│   ├── index.ts              # CLI entry point
-│   ├── types/                # Shared TypeScript types
-│   ├── config/               # Configuration loader
-│   ├── providers/            # AI providers (OpenAI, Mock)
-│   ├── tools/                # Tool system (file, search, shell)
-│   ├── engine/               # Agent loop + conversation management
-│   ├── cli/                  # CLI runner + rendering
-│   └── utils/                # Logger, errors, filesystem helpers
-├── tests/
-│   ├── unit/                 # Unit tests
-│   └── integration/          # Integration tests
-├── docs/                     # Documentation
-├── .env.example              # Environment template
-└── package.json
-```
-
-## License
-
-MIT
+*Data Engineering • AI Engineering • Agentic AI Systems*
